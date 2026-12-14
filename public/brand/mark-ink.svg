@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 60" role="img" aria-label="Mugen 无限">
+  <defs>
+    <linearGradient id="mugen-ink" x1="10" y1="14" x2="100" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f1c16" />
+      <stop offset="0.55" stop-color="#4a4438" />
+      <stop offset="1" stop-color="#82796a" />
+    </linearGradient>
+    <filter id="mugen-brush" x="-12%" y="-32%" width="124%" height="164%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <path
+    d="M14 30C14 14 32 14 55 30C78 46 96 46 96 30C96 14 78 14 55 30C32 46 14 46 14 30"
+    fill="none"
+    stroke="url(#mugen-ink)"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#mugen-brush)"
+  />
+</svg>

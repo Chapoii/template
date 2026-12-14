@@ -1,0 +1,357 @@
+@import 'tailwindcss';
+
+/* 使用 class 策略控制暗色模式，便于与主题切换器、首屏内联脚本配合 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---------- 字体：宋体为骨，黑体为肉，楷体为韵 ---------- */
+  --font-sans:
+    'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif:
+    'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', ui-serif, serif;
+  --font-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Songti SC', 'SimSun', serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* ---------- 墨色阶：暖调灰墨，50 最淡，950 最浓 ---------- */
+  --color-ink-50: #f7f5f0;
+  --color-ink-100: #efece3;
+  --color-ink-200: #e0dbcd;
+  --color-ink-300: #c8c1b0;
+  --color-ink-400: #a49c89;
+  --color-ink-500: #82796a;
+  --color-ink-600: #625b4d;
+  --color-ink-700: #4a4438;
+  --color-ink-800: #322e26;
+  --color-ink-900: #1f1c16;
+  --color-ink-950: #12100c;
+
+  /* ---------- 朱砂：印章与点睛 ---------- */
+  --color-cinnabar-50: #fdf3f1;
+  --color-cinnabar-100: #fbe4e0;
+  --color-cinnabar-200: #f6cac2;
+  --color-cinnabar-300: #eda59a;
+  --color-cinnabar-400: #e07564;
+  --color-cinnabar-500: #c94d3b;
+  --color-cinnabar-600: #a8382a;
+  --color-cinnabar-700: #892a20;
+  --color-cinnabar-800: #70241c;
+  --color-cinnabar-900: #5c211a;
+  --color-cinnabar-950: #310f0b;
+
+  /* ---------- 排版比例：标题用宋体，字距略收 ---------- */
+  --text-display: clamp(2.7rem, 6.4vw, 5.1rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 500;
+
+  --text-headline: clamp(1.9rem, 3.4vw, 2.75rem);
+  --text-headline--line-height: 1.2;
+  --text-headline--letter-spacing: -0.01em;
+  --text-headline--font-weight: 500;
+
+  --text-title: clamp(1.25rem, 2vw, 1.6rem);
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: 0;
+  --text-title--font-weight: 500;
+
+  /* ---------- 圆角与阴影：纸面与墨迹 ---------- */
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.75rem;
+
+  --shadow-ink: 0 1px 0 rgb(31 28 22 / 0.04), 0 24px 60px -40px rgb(31 28 22 / 0.5);
+  --shadow-wash: 0 44px 100px -60px rgb(31 28 22 / 0.55);
+  --shadow-seal: 0 10px 24px -14px rgb(168 56 42 / 0.5);
+
+  /* ---------- 动效 ---------- */
+  --ease-mugen: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-mugen-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-drift: drift 34s ease-in-out infinite alternate;
+  --animate-float: float 12s ease-in-out infinite;
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-seal: seal-in 0.7s var(--ease-mugen) both;
+}
+
+/* ---------- 语义色：宣纸（浅色） ---------- */
+:root {
+  --background: #f6f2e9;
+  --foreground: #1b1913;
+  --card: #fbf8f1;
+  --card-foreground: #1b1913;
+  --muted: #ede7d9;
+  --muted-foreground: #5d5648;
+  --border: #d8d0bf;
+  --input: #d8d0bf;
+  --ring: #8f2b20;
+  --seal: #a8382a;
+  --seal-solid: #a8382a;
+  --seal-foreground: #f8f1e4;
+  --glass: rgb(251 248 241 / 0.78);
+  --grid-line: rgb(27 25 19 / 0.045);
+  --wash: rgb(31 28 22 / 0.14);
+  --paper-sheen: rgb(255 253 246 / 0.75);
+  --paper-stain: rgb(124 104 74 / 0.12);
+  /* 品牌标志的墨色渐变 */
+  --mark-ink-start: #12100c;
+  --mark-ink-mid: #2f2b23;
+  --mark-ink-end: #625b4d;
+}
+
+/* ---------- 语义色：夜墨（深色） ---------- */
+.dark {
+  --background: #101010;
+  --foreground: #ece6d8;
+  --card: #171715;
+  --card-foreground: #ece6d8;
+  --muted: #1e1e1b;
+  --muted-foreground: #a59d8c;
+  --border: #2d2c26;
+  --input: #2d2c26;
+  --ring: #cf5f4d;
+  --seal: #e07564;
+  --seal-solid: #b23d2d;
+  --seal-foreground: #f8f1e4;
+  --glass: rgb(23 23 21 / 0.72);
+  --grid-line: rgb(236 230 216 / 0.045);
+  --wash: rgb(236 230 216 / 0.1);
+  --paper-sheen: rgb(255 255 255 / 0.035);
+  --paper-stain: rgb(236 230 216 / 0.05);
+  /* 夜墨主题下反转为纸白，避免标志融入背景 */
+  --mark-ink-start: #f2ecdf;
+  --mark-ink-mid: #bdb3a0;
+  --mark-ink-end: #857b69;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-seal: var(--seal);
+  --color-seal-solid: var(--seal-solid);
+  --color-seal-foreground: var(--seal-foreground);
+  --color-glass: var(--glass);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-cinnabar-500) 22%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 9999px;
+    background-clip: content-box;
+    background-color: color-mix(in oklab, var(--color-muted-foreground) 40%, transparent);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--color-muted-foreground) 62%, transparent);
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+}
+
+/* ---------- 纸与墨的工具类 ---------- */
+@utility bg-paper {
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(120% 80% at 50% 0%, var(--paper-sheen), transparent 62%),
+    radial-gradient(90% 65% at 100% 100%, var(--paper-stain), transparent 72%);
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+@utility bg-ink-wash {
+  background-image: radial-gradient(closest-side, var(--wash) 0%, transparent 72%);
+}
+
+@utility glass {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@utility mask-radial {
+  mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+}
+
+@utility text-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.35em;
+}
+
+/* ---------- 关键帧 ---------- */
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(5%, -3%, 0) scale(1.16);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-2%, 4%, 0) scale(1.06);
+    opacity: 0.38;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.4deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.4deg);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes comet {
+  to {
+    stroke-dashoffset: -230;
+  }
+}
+
+@keyframes seal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ---------- 品牌标志绘制动画 ---------- */
+/* pathLength="1" 归一化路径长度，避免不同尺寸下的虚线接缝 */
+.mark-draw .mark-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 2.1s var(--ease-mugen) forwards;
+}
+
+/* ---------- 莫比乌斯加载动画 ---------- */
+.loader-comet {
+  animation: comet 2s linear infinite;
+}
+
+/* ---------- 路由过渡 ---------- */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.3s var(--ease-mugen),
+    transform 0.3s var(--ease-mugen);
+}
+
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ---------- 无障碍：尊重减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .mark-draw .mark-path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

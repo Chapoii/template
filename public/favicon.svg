@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mugen 无限">
+  <defs>
+    <filter id="mugen-favicon-brush" x="-12%" y="-32%" width="124%" height="164%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="6" fill="#f6f2e9" />
+  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="5" fill="none" stroke="#1f1c16" stroke-opacity="0.22" />
+  <path
+    d="M14 30C14 14 32 14 55 30C78 46 96 46 96 30C96 14 78 14 55 30C32 46 14 46 14 30"
+    transform="translate(32 30) scale(0.44) translate(-55 -30)"
+    fill="none"
+    stroke="#1f1c16"
+    stroke-width="9"
+    stroke-linecap="round"
+    filter="url(#mugen-favicon-brush)"
+  />
+  <rect
+    x="44"
+    y="41"
+    width="10"
+    height="10"
+    fill="#a8382a"
+    transform="rotate(-6 49 46)"
+  />
+</svg>

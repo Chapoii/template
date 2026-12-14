@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 60" role="img" aria-label="Mugen 无限">
+  <defs>
+    <filter id="mugen-mono-brush" x="-12%" y="-32%" width="124%" height="164%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="7" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+  <path
+    d="M14 30C14 14 32 14 55 30C78 46 96 46 96 30C96 14 78 14 55 30C32 46 14 46 14 30"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#mugen-mono-brush)"
+  />
+</svg>
